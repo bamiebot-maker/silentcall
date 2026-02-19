@@ -1,0 +1,28 @@
+{
+    "hosting": {
+        "public": "client/dist",
+        "ignore": [
+            "firebase.json",
+            "**/.*",
+            "**/node_modules/**"
+        ],
+        "rewrites": [
+            {
+                "source": "/api/**",
+                "function": "ssr"
+            },
+            {
+                "source": "/audio/**",
+                "function": "ssr"
+            },
+            {
+                "source": "/socket.io/**",
+                "function": "ssr"
+            },
+            {
+                "source": "**",
+                "destination": "/index.html"
+            }
+        ]
+    }
+}
